@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Girly UNO Multiplayer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="header">
+      <h1><span>💕</span> Girly UNO</h1>
+      <p class="subtitle">Multijoueur en ligne — jusqu'à 8 joueurs</p>
+    </header>
+
+    <section class="room-setup" id="setup">
+      <div class="field">
+        <label>Ton pseudo</label>
+        <input id="nameInput" placeholder="Ex : Lola" maxlength="20" />
+      </div>
+
+      <div class="field">
+        <label>Couleur (avatar)</label>
+        <input id="colorInput" type="color" value="#ff66b2" />
+      </div>
+
+      <div class="actions">
+        <button id="joinBtn" class="btn primary">Créer / Rejoindre la salle</button>
+        <button id="copyLinkBtn" class="btn">Copier le lien de la salle</button>
+      </div>
+
+      <p class="info small">Si l’URL contient <code>?room=xxxxxx</code>, tu rejoins cette salle. Sinon, une nouvelle sera créée.</p>
+    </section>
+
+    <section class="lobby hidden" id="lobby">
+      <div class="lobby-left">
+        <h2>Lobby — Salle <span id="roomCode"></span></h2>
+        <div class="players" id="playersList"></div>
+
+        <div class="host-controls">
+          <button id="startBtn" class="btn primary" disabled>Démarrer la partie</button>
+          <div id="hostNote" class="small muted"></div>
+        </div>
+      </div>
+
+      <div class="lobby-right">
+        <h3>Infos</h3>
+        <div id="status" class="status">Connexion en cours...</div>
+        <p class="small">Partage ce lien (jusqu’à 8 joueurs). Seul l’hôte peut lancer la partie.</p>
+      </div>
+    </section>
+
+    <section class="game hidden" id="game">
+      <h2>La partie UNO 🎮</h2>
+      <div id="topCardArea" class="top-card-area">
+        <div id="topCard" class="card face-down">?</div>
+        <div id="discardPileCount" class="small">0 cartes dans la défausse</div>
+      </div>
+
+      <div id="myHand" class="hand-area">
+        <h3>Ta main</h3>
+        <div class="cards" id="handCards"></div>
+      </div>
+
+      <div id="playersOther" class="others-area">
+        <h3>Autres joueurs</h3>
+        <div class="cards" id="otherPlayersArea"></div>
+      </div>
+
+      <div class="game-controls">
+        <button id="drawBtn" class="btn">Piocher</button>
+        <button id="playBtn" class="btn primary" disabled>Jouer la carte</button>
+        <button id="backToLobby" class="btn">Retour au lobby</button>
+      </div>
+
+      <div id="gameStatus" class="status small"></div>
+    </section>
+
+    <footer class="footer">Made with 💖 — version simplifiée</footer>
+  </main>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
