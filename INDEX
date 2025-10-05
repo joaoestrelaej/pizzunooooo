@@ -1,85 +1,159 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Girly UNO Multiplayer</title>
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNO Girly Party 💖</title>
+  <style>
+    body {
+      font-family: "Comic Sans MS", cursive;
+      background: linear-gradient(135deg, #ffb6c1, #dda0dd);
+      color: #fff;
+      text-align: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    h1 {
+      font-size: 3em;
+      margin-top: 20px;
+      text-shadow: 2px 2px #ff69b4;
+    }
+    .lobby, .game {
+      display: none;
+    }
+    .visible {
+      display: block;
+    }
+    button {
+      background-color: #ff69b4;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-size: 1.2em;
+      cursor: pointer;
+      margin: 5px;
+      transition: 0.2s;
+    }
+    button:hover {
+      background-color: #ff85c1;
+    }
+    .card {
+      display: inline-block;
+      background-color: white;
+      color: black;
+      width: 60px;
+      height: 90px;
+      border-radius: 10px;
+      margin: 5px;
+      line-height: 90px;
+      font-size: 1.5em;
+      font-weight: bold;
+    }
+    .player-area {
+      margin-top: 20px;
+    }
+  </style>
 </head>
 <body>
-  <main class="wrap">
-    <header class="header">
-      <h1><span>💕</span> Girly UNO</h1>
-      <p class="subtitle">Multijoueur en ligne — jusqu'à 8 joueurs</p>
-    </header>
+  <h1>UNO Girly Party 💖</h1>
 
-    <section class="room-setup" id="setup">
-      <div class="field">
-        <label>Ton pseudo</label>
-        <input id="nameInput" placeholder="Ex : Lola" maxlength="20" />
-      </div>
+  <div id="lobby" class="lobby visible">
+    <p>Partage ce lien avec tes amies (max 8 joueuses) 💅</p>
+    <input id="playerName" placeholder="Ton pseudo" />
+    <button onclick="joinLobby()">Rejoindre</button>
+    <ul id="playerList"></ul>
+    <button id="startBtn" onclick="startGame()" disabled>💥 Lancer la partie</button>
+  </div>
 
-      <div class="field">
-        <label>Couleur (avatar)</label>
-        <input id="colorInput" type="color" value="#ff66b2" />
-      </div>
+  <div id="game" class="game">
+    <h2>Partie en cours 🎀</h2>
+    <div id="currentCard"></div>
+    <div id="playerHand" class="player-area"></div>
+  </div>
 
-      <div class="actions">
-        <button id="joinBtn" class="btn primary">Créer / Rejoindre la salle</button>
-        <button id="copyLinkBtn" class="btn">Copier le lien de la salle</button>
-      </div>
+  <script>
+    let players = [];
+    let currentPlayer = 0;
+    let isCreator = false;
+    let deck = [];
+    let hands = {};
+    let currentCard = null;
 
-      <p class="info small">Si l’URL contient <code>?room=xxxxxx</code>, tu rejoins cette salle. Sinon, une nouvelle sera créée.</p>
-    </section>
+    function joinLobby() {
+      const name = document.getElementById("playerName").value.trim();
+      if (!name) return alert("Entre un pseudo !");
+      if (players.length >= 8) return alert("La salle est pleine !");
+      players.push(name);
+      updateLobby();
+      if (players.length === 1) {
+        isCreator = true;
+        document.getElementById("startBtn").disabled = false;
+      }
+    }
 
-    <section class="lobby hidden" id="lobby">
-      <div class="lobby-left">
-        <h2>Lobby — Salle <span id="roomCode"></span></h2>
-        <div class="players" id="playersList"></div>
+    function updateLobby() {
+      const list = document.getElementById("playerList");
+      list.innerHTML = players.map(p => `<li>${p}</li>`).join("");
+    }
 
-        <div class="host-controls">
-          <button id="startBtn" class="btn primary" disabled>Démarrer la partie</button>
-          <div id="hostNote" class="small muted"></div>
-        </div>
-      </div>
+    function startGame() {
+      if (!isCreator) return alert("Seule la créatrice peut lancer la partie !");
+      document.getElementById("lobby").classList.remove("visible");
+      document.getElementById("game").classList.add("visible");
+      initDeck();
+      dealCards();
+      showHand();
+      drawNextCard();
+    }
 
-      <div class="lobby-right">
-        <h3>Infos</h3>
-        <div id="status" class="status">Connexion en cours...</div>
-        <p class="small">Partage ce lien (jusqu’à 8 joueurs). Seul l’hôte peut lancer la partie.</p>
-      </div>
-    </section>
+    function initDeck() {
+      const colors = ["rose", "violet", "bleu", "jaune"];
+      const specials = ["+2", "+4", "+10", "🚫", "🔁"];
+      deck = [];
+      for (let color of colors) {
+        for (let n = 0; n <= 9; n++) deck.push({ text: n, color });
+        for (let s of specials) deck.push({ text: s, color });
+      }
+      deck.sort(() => Math.random() - 0.5);
+    }
 
-    <section class="game hidden" id="game">
-      <h2>La partie UNO 🎮</h2>
-      <div id="topCardArea" class="top-card-area">
-        <div id="topCard" class="card face-down">?</div>
-        <div id="discardPileCount" class="small">0 cartes dans la défausse</div>
-      </div>
+    function dealCards() {
+      players.forEach(p => hands[p] = deck.splice(0, 7));
+    }
 
-      <div id="myHand" class="hand-area">
-        <h3>Ta main</h3>
-        <div class="cards" id="handCards"></div>
-      </div>
+    function showHand() {
+      const player = players[currentPlayer];
+      const hand = hands[player];
+      const area = document.getElementById("playerHand");
+      area.innerHTML = hand
+        .map(c => `<div class="card" onclick="playCard('${c.text}','${c.color}')">${c.text}</div>`)
+        .join("");
+    }
 
-      <div id="playersOther" class="others-area">
-        <h3>Autres joueurs</h3>
-        <div class="cards" id="otherPlayersArea"></div>
-      </div>
+    function drawNextCard() {
+      currentCard = deck.pop();
+      document.getElementById("currentCard").innerHTML =
+        `<div class="card" style="background-color:${currentCard.color}">${currentCard.text}</div>`;
+    }
 
-      <div class="game-controls">
-        <button id="drawBtn" class="btn">Piocher</button>
-        <button id="playBtn" class="btn primary" disabled>Jouer la carte</button>
-        <button id="backToLobby" class="btn">Retour au lobby</button>
-      </div>
+    function playCard(text, color) {
+      if (text === currentCard.text || color === currentCard.color || text.includes("+")) {
+        currentCard = { text, color };
+        const player = players[currentPlayer];
+        hands[player] = hands[player].filter(c => !(c.text === text && c.color === color));
+        drawNextCard();
+        showHand();
+        nextPlayer();
+      } else {
+        alert("Tu ne peux pas jouer cette carte !");
+      }
+    }
 
-      <div id="gameStatus" class="status small"></div>
-    </section>
-
-    <footer class="footer">Made with 💖 — version simplifiée</footer>
-  </main>
-
-  <script type="module" src="script.js"></script>
+    function nextPlayer() {
+      currentPlayer = (currentPlayer + 1) % players.length;
+      showHand();
+    }
+  </script>
 </body>
 </html>
