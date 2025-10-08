@@ -1,0 +1,53 @@
+:root{
+  --bg1: #fff0f6;
+  --bg2: #fff6fb;
+  --accent: #ff66b2;
+  --accent-2: #ffb6d5;
+  --muted: #6b6b6b;
+  --card: #fff;
+  --radius: 12px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg,var(--bg1),var(--bg2));
+  color:#222;
+  display:flex;
+  justify-content:center;
+  padding:24px;
+}
+.wrap{
+  width:1000px;max-width:96%;
+  background:rgba(255,255,255,0.8);
+  border-radius:18px;padding:20px;box-shadow:0 8px 30px rgba(0,0,0,0.08)
+}
+.header{text-align:center}
+.header h1{font-family:"Dancing Script",cursive;font-size:42px;color:var(--accent);margin:6px 0}
+.subtitle{color:var(--muted);margin:0}
+
+.card-panel{padding:14px;margin-top:12px;background:linear-gradient(180deg,#fff,#fff8fb);border-radius:12px;border:1px solid #ffeef7}
+.row{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+input[type="text"], input, input[type="color"]{padding:8px;border-radius:8px;border:1px solid #f0d6e6}
+.btn{border:0;padding:10px 14px;border-radius:10px;cursor:pointer;background:transparent;color:var(--accent);font-weight:700}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white}
+
+.playersList{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.playerCard{display:flex;align-items:center;gap:8px;padding:8px;border-radius:10px;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,0.06)}
+.playerAvatar{width:36px;height:36px;border-radius:50%;border:3px solid rgba(255,255,255,0.6)}
+
+.hidden{display:none}
+.small{font-size:12px}
+.muted{color:var(--muted)}
+.footer{text-align:center;margin-top:14px;color:var(--muted)}
+
+/* Game styles */
+.game-top{display:flex;gap:20px;justify-content:center;margin-bottom:14px}
+.pile{text-align:center}
+.card.big{width:100px;height:140px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--card);box-shadow:0 8px 28px rgba(0,0,0,0.08);font-size:22px}
+.otherPlayers{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}
+.playerBox{width:160px;padding:8px;border-radius:10px;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,0.06);text-align:left}
+.hand{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:10px;margin-bottom:10px}
+.card.smallCard{width:70px;height:100px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer}
+.controls{display:flex;gap:8px;justify-content:center}
+.gameLog{min-height:28px;margin-top:8px}
